@@ -132,13 +132,16 @@ export function synthesizeUnresponsiveSamples(
   const noise = opts?.noise ?? 5;
   const total = flashes.reduce((s, f) => s + f.durationMs, 0);
   const samples: ColorSample[] = [];
+  let i = 0;
   for (let t = 0; t <= total; t += 1000 / fps) {
+    // Deterministic low-amplitude jitter (no Math.random) so correlation stays near 0.
     const wobble = Math.sin(t / 180) * 4;
+    const jitter = ((i++ % 7) - 3) * (noise / 6);
     samples.push({
       tMs: t,
-      r: clamp01Channel(118 + wobble + (Math.random() - 0.5) * noise),
-      g: clamp01Channel(96 + wobble * 0.5 + (Math.random() - 0.5) * noise),
-      b: clamp01Channel(88 + (Math.random() - 0.5) * noise),
+      r: clamp01Channel(118 + wobble + jitter),
+      g: clamp01Channel(96 + wobble * 0.5 - jitter * 0.3),
+      b: clamp01Channel(88 + jitter * 0.2),
       faceConfidence: 0.9,
     });
   }

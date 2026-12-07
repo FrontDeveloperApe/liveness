@@ -97,13 +97,16 @@ export async function computeRisk(
   if (evidence.device.virtualCameraSuspected && device.score <= 0.1) {
     reasons.push("hard_reject_virtual_camera");
   }
-  // Unresponsive / pre-rendered AI video typically lands well below ~0.2 even with noise.
-  if (flash.score < 0.2) {
+  // Unresponsive / pre-rendered AI video: low flash correlation is a hard fail.
+  if (flash.score < 0.25) {
     reasons.push("hard_reject_no_optical_response");
   }
 
   let decision = decide(trustScore, passThreshold, reviewThreshold);
-  if (reasons.includes("hard_reject_virtual_camera") || reasons.includes("hard_reject_no_optical_response")) {
+  if (
+    reasons.includes("hard_reject_virtual_camera") ||
+    reasons.includes("hard_reject_no_optical_response")
+  ) {
     decision = "reject";
   }
 
