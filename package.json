@@ -49,9 +49,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/example/liveness-guard.git"
+    "url": "git+https://github.com/FrontDeveloperApe/liveness.git"
   },
-  "author": "",
+  "homepage": "https://github.com/FrontDeveloperApe/liveness#readme",
+  "bugs": {
+    "url": "https://github.com/FrontDeveloperApe/liveness/issues"
+  },
+  "author": "FrontDeveloperApe",
   "devDependencies": {
     "@types/node": "^22.13.10",
     "tsup": "^8.4.0",
