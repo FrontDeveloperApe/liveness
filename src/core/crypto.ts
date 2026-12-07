@@ -24,14 +24,16 @@ async function getSubtle(): Promise<SubtleCrypto> {
 
 export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
   const subtle = await getSubtle();
+  const keyBytes = toBytes(secret) as BufferSource;
+  const msgBytes = toBytes(message) as BufferSource;
   const key = await subtle.importKey(
     "raw",
-    toBytes(secret),
+    keyBytes,
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
   );
-  const sig = await subtle.sign("HMAC", key, toBytes(message));
+  const sig = await subtle.sign("HMAC", key, msgBytes);
   return bytesToHex(sig);
 }
 
