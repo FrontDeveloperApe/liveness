@@ -97,7 +97,8 @@ export async function computeRisk(
   if (evidence.device.virtualCameraSuspected && device.score <= 0.1) {
     reasons.push("hard_reject_virtual_camera");
   }
-  if (flash.score < 0.12) {
+  // Unresponsive / pre-rendered AI video typically lands well below ~0.2 even with noise.
+  if (flash.score < 0.2) {
     reasons.push("hard_reject_no_optical_response");
   }
 
